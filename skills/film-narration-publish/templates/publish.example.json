@@ -1,0 +1,19 @@
+{
+  "platform": "douyin",
+  "space_name": "publish case_s01e01 douyin",
+  "expected_account_name": "{{douyin_account_name}}",
+  "expected_account_id": "{{douyin_account_id}}",
+  "video": "work/case_s01e01/final_v1_bgm.mp4",
+  "title": "{{案名}}：{{开头悬念句}}",
+  "topics": [
+    "{{剧名}}",
+    "悬疑",
+    "影视解说"
+  ],
+  "cover_v": "work/case_s01e01/cover_v1_34.png",
+  "cover_h": "work/case_s01e01/cover_v1_43.png",
+  "collection": "{{douyin_collection}}",
+  "when": "now",
+  "match": "{{案名}}",
+  "confirmed_by_user": ""
+}

@@ -1,0 +1,33 @@
+[
+  {
+    "file": "reference/bgm/cold_open.wav",
+    "t0": 0.0,
+    "t1": null,
+    "src_start": 0.0,
+    "rel_db": -11.5,
+    "fade_in": 0.05,
+    "fade_out": 1.8,
+    "_note": "冷开场：紧迫节奏曲目，持续越过 INTRO 开场白，在正片第一句开口处与主曲目交叉淡出；t1 由合拢脚本自动计算"
+  },
+  {
+    "file": "reference/bgm/main_loop.wav",
+    "t0": null,
+    "t1": null,
+    "src_start": 0.0,
+    "loop": 110.0,
+    "rel_db": -11.5,
+    "fade_in": 1.0,
+    "fade_out": 1.5,
+    "_note": "正片：克制悬疑氛围铺底曲，取前 N 秒无缝循环；播原片原声时自动压低淡出"
+  },
+  {
+    "file": "reference/bgm/ending_theme.wav",
+    "t0": null,
+    "t1": null,
+    "src_start": 0.0,
+    "rel_db": -9.5,
+    "fade_in": 1.5,
+    "fade_out": 3.0,
+    "_note": "片尾（从 END 拍起）：情绪钢琴或弦乐升华曲"
+  }
+]

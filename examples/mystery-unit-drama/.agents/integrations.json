@@ -1,0 +1,43 @@
+{
+  "feishu": {
+    "enabled": false,
+    "cli_profile": "lead",
+    "chat_id": "",
+    "app_token": "",
+    "table_id": "",
+    "url": "",
+    "wiki": {
+      "space_id": "",
+      "nodes": {
+        "剧集": "",
+        "复盘": "",
+        "规则变更": "",
+        "专题": ""
+      }
+    },
+    "folders": {
+      "root": "",
+      "剧集": "",
+      "复盘": "",
+      "规则变更": "",
+      "专题": ""
+    },
+    "review_tables": {}
+  },
+  "tts_asr": {
+    "enabled": false,
+    "provider": "local-or-api",
+    "tts_command": "",
+    "asr_command": ""
+  },
+  "downloader": {
+    "enabled": false,
+    "tool": "yt-dlp",
+    "notes": "仅用于合规可访问的参考样片或自有授权片源转写分析"
+  },
+  "browser_publish": {
+    "enabled": false,
+    "tool": "playwright-or-browser-agent",
+    "profile_name": ""
+  }
+}

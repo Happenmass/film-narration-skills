@@ -1,0 +1,12 @@
+# 外部工具与模型路径配置（仅填写本机或团队环境的实际路径，不写进 Skill 正文）
+
+ffmpeg = "ffmpeg"
+ffprobe = "ffprobe"
+lark_cli = "lark-cli"
+
+# 可选：自定义配音 / 转写 / 分割工具入口
+tts_cmd = ""
+asr_cmd = ""
+sam_python = ""
+voice_ref_wav = ""
+font_dir = ""

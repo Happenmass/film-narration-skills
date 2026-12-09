@@ -1,0 +1,8 @@
+ffmpeg = "ffmpeg"
+ffprobe = "ffprobe"
+lark_cli = "lark-cli"
+tts_cmd = ""
+asr_cmd = ""
+sam_python = ""
+voice_ref_wav = ""
+font_dir = ""

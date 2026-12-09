@@ -1,0 +1,36 @@
+{
+  "name": "film-narration-skills",
+  "version": "0.1.0",
+  "description": "Agent-agnostic multi-agent skill pack for story & mystery film narration pipelines (installable via npx or npx skills add).",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Happenmass/film-narration-skills.git"
+  },
+  "bin": {
+    "film-narration-skills": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin",
+    "skills",
+    "templates",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node tests/verify_pack.mjs"
+  },
+  "keywords": [
+    "agent-skills",
+    "claude-skills",
+    "codex-skills",
+    "film-narration",
+    "video-production",
+    "skills-sh"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

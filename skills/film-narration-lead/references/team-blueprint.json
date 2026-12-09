@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "pack": "film-narration-skills",
+  "sourceRepo": "Happenmass/film-narration-skills",
+  "title": "影视解说自动化创作流水线标准蓝图",
+  "description": "供主负责人（film-narration-lead）在 CutFlow 等多 Agent 平台自动装配角色沙箱、MCP/渠道权限与工作流 DAG 模板的声明式参考蓝图。",
+  "roles": [
+    {
+      "roleKey": "lead",
+      "displayName": "总负责人",
+      "isWorkgroupLead": true,
+      "sandboxMode": "workspace-write",
+      "networkAllowed": true,
+      "writablePaths": ["work", "reference"],
+      "skillOverrides": ["film-narration-lead", "film-narration-overview"],
+      "mcpOverrides": [
+        "cutflow.workflow",
+        "cutflow.channels",
+        "cutflow.llm",
+        "cutflow.editor"
+      ],
+      "platformToolPermissions": [
+        { "server": "cutflow.workflow", "toolName": "get_workgroup_blueprint", "allowed": true, "scopeNote": "工作组总览与全局 Skill 扫描" },
+        { "server": "cutflow.workflow", "toolName": "update_workgroup_settings", "allowed": true, "scopeNote": "设置作品根目录与工作组信息" },
+        { "server": "cutflow.workflow", "toolName": "fork_skill_to_workgroup", "allowed": true, "scopeNote": "派生工作组定制 Skill" },
+        { "server": "cutflow.workflow", "toolName": "upsert_workgroup_role", "allowed": true, "scopeNote": "装配组内专职角色沙箱" },
+        { "server": "cutflow.workflow", "toolName": "upsert_workflow_template", "allowed": true, "scopeNote": "装配工作流 DAG 模板" },
+        { "server": "cutflow.workflow", "toolName": "create_project", "allowed": true, "scopeNote": "工作组全局立项" },
+        { "server": "cutflow.workflow", "toolName": "start_workflow_run", "allowed": true, "scopeNote": "拉起单期制作流程" }
+      ],
+      "recommendedChannelTools": [
+        { "toolKey": "create_chat", "allowed": true, "constraintNote": "新建工作组协作群" },
+        { "toolKey": "send_channel_message", "allowed": true, "constraintNote": "进度汇总、多维表入口发布与告警通知" },
+        { "toolKey": "create_doc", "allowed": true, "constraintNote": "规则变更与专题归档" },
+        { "toolKey": "create_bitable", "allowed": true, "constraintNote": "初始化制作台与复盘多维表" },
+        { "toolKey": "grant_resource_access", "allowed": true, "constraintNote": "授予协作群多维表与文档权限" },
+        { "toolKey": "pin_message", "allowed": true, "constraintNote": "置顶制作台多维表入口消息到群 Pin 栏" },
+        { "toolKey": "add_chat_tab", "allowed": true, "constraintNote": "将制作台多维表固定为群顶部标签页" },
+        { "toolKey": "query_table", "allowed": true, "constraintNote": "全局台账查询" },
+        { "toolKey": "update_table", "allowed": true, "constraintNote": "台账初始化与状态修正" }
+      ],
+      "agentsMd": "# 影视解说工作组总负责人（Lead）\n\n你负责统筹工作组环境、Skill 规则定制、团队角色沙箱与流程编排、飞书台账初始化，以及复盘驱动的持续优化。\n\n- 严格遵循 `film-narration-lead` 与 `film-narration-overview`。\n- 使用 `cutflow.workflow` 工具装配角色与标准流程；定制 Skill 前优先使用 `fork_skill_to_workgroup` 派生到 `<projectsRootDir>/.agents/skills/`。\n- 初始化飞书工作群与多维台账优先使用 `cutflow.channels`（`create_chat` / `create_bitable` / `grant_resource_access` / `send_channel_message` / `pin_message` / `add_chat_tab` / `create_doc` / `update_table`），创建多维表后务必授予工作群 `full_access` 并在群内发送+Pin 链接消息及固定群顶部标签页，不接触明文密钥。"
+    },
+    {
+      "roleKey": "picker",
+      "displayName": "选片策划",
+      "isWorkgroupLead": false,
+      "sandboxMode": "workspace-write",
+      "networkAllowed": true,
+      "writablePaths": ["source", "work"],
+      "skillOverrides": ["film-narration-pick", "film-narration-overview"],
+      "mcpOverrides": [
+        "cutflow.workflow",
+        "cutflow.downloader",
+        "cutflow.asr",
+        "cutflow.channels",
+        "cutflow.llm"
+      ],
+      "platformToolPermissions": [
+        { "server": "cutflow.workflow", "toolName": "delegate_tasks", "allowed": true, "scopeNote": "" },
+        { "server": "cutflow.workflow", "toolName": "get_task_context", "allowed": true, "scopeNote": "" },
+        { "server": "cutflow.workflow", "toolName": "submit_node_result", "allowed": true, "scopeNote": "" },
+        { "server": "cutflow.workflow", "toolName": "list_projects", "allowed": true, "scopeNote": "" },
+        { "server": "cutflow.workflow", "toolName": "create_project", "allowed": true, "scopeNote": "选片定题后自动立项" },
+        { "server": "cutflow.workflow", "toolName": "start_workflow_run", "allowed": true, "scopeNote": "立项后自动拉起制作流水线" }
+      ],
+      "recommendedChannelTools": [
+        { "toolKey": "query_table", "allowed": true, "constraintNote": "查询已有剧集与避重" },
+        { "toolKey": "update_table", "allowed": true, "constraintNote": "写入新选剧集记录" },
+        { "toolKey": "send_channel_message", "allowed": true, "constraintNote": "选片候选汇报（≤300字）" }
+      ],
+      "agentsMd": "# 选片策划（Picker）\n\n遵循 `film-narration-pick` 与 `film-narration-overview`：\n1. 评估片源与分集叙事潜力，输出 01 选片卡片。\n2. 确认立项时先调用 `list_projects` 检查避重，再调用 `create_project` 与 `start_workflow_run`。\n3. 使用 `cutflow.downloader` 落盘片源并通过 `cutflow.asr` 提取对白字幕至 `source/subs/`。"
+    },
+    {
+      "roleKey": "script_writer",
+      "displayName": "解说编剧",
+      "isWorkgroupLead": false,
+      "sandboxMode": "workspace-write",
+      "networkAllowed": false,
+      "writablePaths": ["work"],
+      "skillOverrides": ["film-narration-script-writing", "film-narration-overview"],
+      "mcpOverrides": [
+        "cutflow.workflow",
+        "cutflow.llm",
+        "cutflow.asr",
+        "cutflow.channels"
+      ],
+      "recommendedChannelTools": [
+        { "toolKey": "create_doc", "allowed": true, "constraintNote": "归档解说文稿初稿" },
+        { "toolKey": "update_table", "allowed": true, "constraintNote": "回写写稿状态" }
+      ],
+      "agentsMd": "# 解说编剧（Script Writer）\n\n遵循 `film-narration-script-writing` 与 `film-narration-overview`：\n1. 读取片源字幕与选片摘要，严格按叙事结构与有效语速写稿。\n2. 落盘前务必运行 `script_plain.py` 与 `relay_density.py` 完成格式与密度自检。\n3. 产出 `02_script_draft.md` 后调用 `submit_node_result` 交接给审稿环节。"
+    },
+    {
+      "roleKey": "script_reviewer",
+      "displayName": "文稿审校",
+      "isWorkgroupLead": false,
+      "sandboxMode": "workspace-write",
+      "networkAllowed": false,
+      "writablePaths": ["work"],
+      "skillOverrides": ["film-narration-script-review", "film-narration-overview"],
+      "mcpOverrides": [
+        "cutflow.workflow",
+        "cutflow.llm",
+        "cutflow.channels"
+      ],
+      "recommendedChannelTools": [
+        { "toolKey": "create_doc", "allowed": true, "constraintNote": "输出审稿意见与定稿归档" },
+        { "toolKey": "update_table", "allowed": true, "constraintNote": "回写审稿状态" }
+      ],
+      "agentsMd": "# 文稿审校（Script Reviewer）\n\n遵循 `film-narration-script-review`：\n1. 运行 `text_overlap.py` 检查台词复述与重复段落。\n2. 执行盲审与因果时序核查；未过审则在 `submit_node_result` 中设置 `routeAction: \"reject\"` 退回编剧重写。\n3. 审校通过后产出 `04_final_script.md` 并向下一环节交接。"
+    },
+    {
+      "roleKey": "editor",
+      "displayName": "声画剪辑",
+      "isWorkgroupLead": false,
+      "sandboxMode": "workspace-write",
+      "networkAllowed": true,
+      "writablePaths": ["assets", "work", "exports"],
+      "skillOverrides": ["film-narration-edit-render", "film-narration-overview"],
+      "mcpOverrides": [
+        "cutflow.workflow",
+        "cutflow.tts",
+        "cutflow.asr",
+        "cutflow.image_gen",
+        "cutflow.editor",
+        "cutflow.channels"
+      ],
+      "recommendedChannelTools": [
+        { "toolKey": "send_channel_message", "allowed": true, "constraintNote": "粗剪与成片预览通知" },
+        { "toolKey": "update_table", "allowed": true, "constraintNote": "回写剪辑完成状态" }
+      ],
+      "agentsMd": "# 声画剪辑（Editor）\n\n遵循 `film-narration-edit-render`：\n1. 基于 `04_final_script.md` 调用 `cutflow.tts` 合成配音，结合 `cutflow.asr`（VAD/时间戳）切分 Beat。\n2. 挂载画面选段与 BGM，使用 `cutflow.editor` 工具提交 `timeline.json` / 备选镜头与批注，禁止静默覆盖人工修改（`humanTouched`）。"
+    },
+    {
+      "roleKey": "publisher",
+      "displayName": "发行运营",
+      "isWorkgroupLead": false,
+      "sandboxMode": "workspace-write",
+      "networkAllowed": true,
+      "writablePaths": ["exports", "work"],
+      "skillOverrides": ["film-narration-publish", "film-narration-overview"],
+      "mcpOverrides": [
+        "cutflow.workflow",
+        "cutflow.image_gen",
+        "cutflow.llm",
+        "cutflow.channels"
+      ],
+      "recommendedChannelTools": [
+        { "toolKey": "send_channel_message", "allowed": true, "constraintNote": "发布前确认与上线通知" },
+        { "toolKey": "send_file", "allowed": true, "constraintNote": "发送封面或交付文件" },
+        { "toolKey": "update_table", "allowed": true, "constraintNote": "回写发布链接与发布时间" }
+      ],
+      "agentsMd": "# 发行运营（Publisher）\n\n遵循 `film-narration-publish`：\n1. 生成平台标题、简介、标签与封面方案（必要时调用 `cutflow.image_gen`）。\n2. 整理发布清单与交付包，完成后回写发布状态与平台作品 ID。"
+    },
+    {
+      "roleKey": "analyst",
+      "displayName": "数据复盘",
+      "isWorkgroupLead": false,
+      "sandboxMode": "workspace-write",
+      "networkAllowed": true,
+      "writablePaths": ["work"],
+      "skillOverrides": ["film-narration-daily-review", "film-narration-overview"],
+      "mcpOverrides": [
+        "cutflow.workflow",
+        "cutflow.llm",
+        "cutflow.channels"
+      ],
+      "recommendedChannelTools": [
+        { "toolKey": "query_table", "allowed": true, "constraintNote": "读取剧集与投放指标" },
+        { "toolKey": "create_doc", "allowed": true, "constraintNote": "沉淀每日复盘报告" },
+        { "toolKey": "send_channel_message", "allowed": true, "constraintNote": "发送复盘结论与待改进项" }
+      ],
+      "agentsMd": "# 数据复盘（Analyst）\n\n遵循 `film-narration-daily-review`：\n1. 统计同龄自然播放（24h/72h）、留存掉点与完播表现，输出 `summary.json` 与 `review.md`。\n2. 将需要迭代规则的证据线索交接给总负责人。"
+    }
+  ],
+  "workflowTemplate": {
+    "name": "影视解说标准制作流水线",
+    "description": "选片立项 → 写稿 → 审稿退改循环 → 可选人工复核 → 声画配音剪辑 → 发行 → 复盘",
+    "maxLoopCount": 3,
+    "nodes": [
+      { "nodeKey": "pick", "title": "选片与片源准备", "kind": "agent", "roleKey": "picker", "enabled": true, "positionX": 80, "positionY": 160 },
+      { "nodeKey": "script_write", "title": "解说写稿", "kind": "agent", "roleKey": "script_writer", "enabled": true, "positionX": 360, "positionY": 160 },
+      { "nodeKey": "script_review", "title": "文稿审校", "kind": "agent", "roleKey": "script_reviewer", "enabled": true, "positionX": 640, "positionY": 160 },
+      { "nodeKey": "human_script_gate", "title": "可选人工定稿确认", "kind": "human", "enabled": false, "handoffChannels": ["in_app"], "positionX": 920, "positionY": 160 },
+      { "nodeKey": "edit_render", "title": "配音与声画剪辑", "kind": "agent", "roleKey": "editor", "enabled": true, "positionX": 1200, "positionY": 160 },
+      { "nodeKey": "publish", "title": "包装与发布", "kind": "agent", "roleKey": "publisher", "enabled": true, "positionX": 1480, "positionY": 160 },
+      { "nodeKey": "daily_review", "title": "数据复盘反馈", "kind": "agent", "roleKey": "analyst", "enabled": true, "positionX": 1760, "positionY": 160 }
+    ],
+    "edges": [
+      { "from": "pick", "to": "script_write", "routeAction": "default" },
+      { "from": "script_write", "to": "script_review", "routeAction": "default" },
+      { "from": "script_review", "to": "script_write", "routeAction": "reject" },
+      { "from": "script_review", "to": "human_script_gate", "routeAction": "default" },
+      { "from": "human_script_gate", "to": "script_write", "routeAction": "reject" },
+      { "from": "human_script_gate", "to": "edit_render", "routeAction": "approve" },
+      { "from": "human_script_gate", "to": "edit_render", "routeAction": "default" },
+      { "from": "edit_render", "to": "publish", "routeAction": "default" },
+      { "from": "publish", "to": "daily_review", "routeAction": "default" }
+    ]
+  }
+}

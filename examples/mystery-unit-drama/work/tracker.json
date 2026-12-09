@@ -1,0 +1,13 @@
+{
+  "episodes": [
+    {
+      "id": "case_s01e01",
+      "series": "暗巷档案",
+      "episode": "S01E01",
+      "case_title": "钟表店冻尸案",
+      "status": "待审核",
+      "rank": 1,
+      "work_dir": "work/case_s01e01"
+    }
+  ]
+}
